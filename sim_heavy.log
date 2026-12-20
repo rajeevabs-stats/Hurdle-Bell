@@ -1,0 +1,9 @@
+
+== Truth HNBheavy: 500/500 replicates with all fits OK | zeros 28.5% | var/mean 3.40 | 36s
+Failures by model: HP 0, HB 0, ZIB 0, NB2 0, ZINB 0, HNB 0 
+    HP HB ZIB NB2 ZINB  HNB
+AIC  0  0   0   0  0.2 99.8
+BIC  0  0   0   0  0.2 99.8
+Mean AIC minus AIC(HB):
+    HP     HB    ZIB    NB2   ZINB    HNB 
+161.70   0.00  23.64  18.73  -9.27 -41.70 

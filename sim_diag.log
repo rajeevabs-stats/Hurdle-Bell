@@ -1,0 +1,3 @@
+HB, Design A (deflated)    fits 300 | zeros 30.4% vs Bell-parent 68.4% | mean deflation share 0.89 | AIC picks HB 100.0% | median AIC(ZIB)-AIC(HB) 225.4
+HB, Design C (inflated)    fits 300 | zeros 28.5% vs Bell-parent 22.1% | mean deflation share 0.42 | AIC picks HB 100.0% | median AIC(ZIB)-AIC(HB) 48.4
+ZIB (inflated)             fits 300 | zeros 47.6% vs Bell-parent 22.2% | mean deflation share 0.06 | AIC picks HB 11.0% | median AIC(ZIB)-AIC(HB) -4.6

@@ -1,0 +1,160 @@
+A 100 accepted 1000 fails 0 0 0 0 
+A 300 accepted 1000 fails 0 0 0 0 
+A 500 accepted 1000 fails 0 0 0 0 
+A 1000 accepted 1000 fails 0 0 0 0 
+B 100 accepted 999 fails 0 0 0 1 
+B 300 accepted 1000 fails 0 0 0 0 
+B 500 accepted 1000 fails 0 0 0 0 
+B 1000 accepted 1000 fails 0 0 0 0 
+C 100 accepted 1000 fails 0 0 0 0 
+C 300 accepted 1000 fails 0 0 0 0 
+C 500 accepted 1000 fails 0 0 0 0 
+C 1000 accepted 1000 fails 0 0 0 0 
+D 100 accepted 1000 fails 0 0 0 0 
+D 300 accepted 1000 fails 0 0 0 0 
+D 500 accepted 1000 fails 0 0 0 0 
+D 1000 accepted 1000 fails 0 0 0 0 
+
+== Design A, n=100: accepted 1000/1000 | zeros 30.6% | Bell-parent zeros 68.2% | overdispersed positives 2.2%
+ par true     bias    mse   cov
+  g0  0.5  0.00911 0.1029 0.949
+  g1 -0.5 -0.04386 0.0713 0.954
+  g2  0.8  0.05233 0.2575 0.952
+  b0 -1.0 -0.06805 0.0773 0.952
+  b1  0.5 -0.00396 0.0324 0.963
+  b2 -0.5 -0.00275 0.1488 0.960
+
+== Design A, n=300: accepted 1000/1000 | zeros 30.4% | Bell-parent zeros 68.2% | overdispersed positives 2.3%
+ par true     bias     mse   cov
+  g0  0.5  0.01152 0.03136 0.947
+  g1 -0.5 -0.00591 0.01885 0.962
+  g2  0.8  0.00810 0.07007 0.957
+  b0 -1.0 -0.01539 0.01949 0.942
+  b1  0.5 -0.00380 0.00789 0.960
+  b2 -0.5 -0.00313 0.04124 0.948
+
+== Design A, n=500: accepted 1000/1000 | zeros 30.4% | Bell-parent zeros 68.1% | overdispersed positives 2.3%
+ par true     bias     mse   cov
+  g0  0.5  0.00325 0.01983 0.941
+  g1 -0.5 -0.00925 0.01153 0.947
+  g2  0.8  0.01569 0.04377 0.946
+  b0 -1.0 -0.00945 0.01071 0.952
+  b1  0.5 -0.00806 0.00525 0.936
+  b2 -0.5 -0.00376 0.02565 0.938
+
+== Design A, n=1000: accepted 1000/1000 | zeros 30.5% | Bell-parent zeros 68.2% | overdispersed positives 2.3%
+ par true      bias     mse   cov
+  g0  0.5 -2.89e-03 0.00847 0.954
+  g1 -0.5  2.98e-04 0.00594 0.950
+  g2  0.8  8.40e-03 0.02072 0.955
+  b0 -1.0 -2.71e-03 0.00551 0.945
+  b1  0.5  5.12e-05 0.00233 0.950
+  b2 -0.5 -6.09e-03 0.01108 0.950
+
+== Design B, n=100: accepted 999/1000 | zeros 52.4% | Bell-parent zeros 68.2% | overdispersed positives 1.6%
+ par true      bias    mse   cov
+  g0 -0.5 -0.025606 0.0896 0.964
+  g1 -0.5 -0.025801 0.0585 0.952
+  g2  0.8  0.026234 0.1813 0.965
+  b0 -1.0 -0.111871 0.1542 0.958
+  b1  0.5 -0.008485 0.0629 0.951
+  b2 -0.5  0.000276 0.2685 0.978
+
+== Design B, n=300: accepted 1000/1000 | zeros 52.4% | Bell-parent zeros 68.1% | overdispersed positives 1.6%
+ par true     bias    mse   cov
+  g0 -0.5 -0.00873 0.0318 0.953
+  g1 -0.5 -0.00355 0.0179 0.940
+  g2  0.8  0.00398 0.0615 0.954
+  b0 -1.0 -0.02508 0.0329 0.958
+  b1  0.5 -0.00781 0.0145 0.952
+  b2 -0.5 -0.01582 0.0700 0.959
+
+== Design B, n=500: accepted 1000/1000 | zeros 52.4% | Bell-parent zeros 68.1% | overdispersed positives 1.6%
+ par true     bias     mse   cov
+  g0 -0.5 -0.00915 0.01849 0.949
+  g1 -0.5 -0.00333 0.01078 0.940
+  g2  0.8  0.00791 0.03512 0.949
+  b0 -1.0 -0.02068 0.01746 0.957
+  b1  0.5 -0.00666 0.00841 0.942
+  b2 -0.5  0.00148 0.03521 0.963
+
+== Design B, n=1000: accepted 1000/1000 | zeros 52.3% | Bell-parent zeros 68.2% | overdispersed positives 1.6%
+ par true      bias     mse   cov
+  g0 -0.5 -0.004752 0.00936 0.942
+  g1 -0.5 -0.002825 0.00499 0.949
+  g2  0.8  0.007386 0.01795 0.948
+  b0 -1.0 -0.009084 0.00879 0.936
+  b1  0.5 -0.002403 0.00367 0.959
+  b2 -0.5 -0.000573 0.01713 0.959
+
+== Design C, n=100: accepted 1000/1000 | zeros 28.6% | Bell-parent zeros 22.0% | overdispersed positives 69.3%
+ par true     bias     mse   cov
+  g0  0.6  0.02371 0.10301 0.956
+  g1 -0.5 -0.02867 0.07451 0.946
+  g2  0.8  0.02354 0.24871 0.959
+  b0  0.1 -0.00898 0.00573 0.949
+  b1  0.3  0.00289 0.00317 0.946
+  b2 -0.3 -0.00281 0.01242 0.953
+
+== Design C, n=300: accepted 1000/1000 | zeros 28.5% | Bell-parent zeros 22.0% | overdispersed positives 69.3%
+ par true      bias      mse   cov
+  g0  0.6  0.003816 0.030934 0.952
+  g1 -0.5 -0.000888 0.019808 0.960
+  g2  0.8  0.020459 0.075585 0.953
+  b0  0.1 -0.002047 0.001663 0.952
+  b1  0.3 -0.002526 0.000849 0.945
+  b2 -0.3  0.000232 0.003682 0.944
+
+== Design C, n=500: accepted 1000/1000 | zeros 28.6% | Bell-parent zeros 22.0% | overdispersed positives 69.1%
+ par true      bias      mse   cov
+  g0  0.6  0.004446 0.019051 0.947
+  g1 -0.5 -0.007381 0.010971 0.957
+  g2  0.8  0.003260 0.044746 0.952
+  b0  0.1 -0.001447 0.001051 0.947
+  b1  0.3 -0.001173 0.000483 0.941
+  b2 -0.3 -0.000586 0.002196 0.956
+
+== Design C, n=1000: accepted 1000/1000 | zeros 28.6% | Bell-parent zeros 22.0% | overdispersed positives 69.2%
+ par true      bias      mse   cov
+  g0  0.6  0.003909 0.009217 0.954
+  g1 -0.5 -0.006215 0.005997 0.946
+  g2  0.8  0.002687 0.020354 0.955
+  b0  0.1  0.000224 0.000522 0.945
+  b1  0.3 -0.000530 0.000254 0.941
+  b2 -0.3 -0.000834 0.001132 0.944
+
+== Design D, n=100: accepted 1000/1000 | zeros 54.5% | Bell-parent zeros 22.1% | overdispersed positives 63.8%
+ par true     bias     mse   cov
+  g0 -0.6 -0.02051 0.09947 0.954
+  g1 -0.5 -0.01152 0.05770 0.949
+  g2  0.8  0.03327 0.18816 0.960
+  b0  0.1 -0.01632 0.01048 0.962
+  b1  0.3 -0.00241 0.00644 0.944
+  b2 -0.3 -0.00159 0.02247 0.966
+
+== Design D, n=300: accepted 1000/1000 | zeros 54.5% | Bell-parent zeros 22.0% | overdispersed positives 63.8%
+ par true      bias     mse   cov
+  g0 -0.6  3.74e-03 0.03217 0.947
+  g1 -0.5 -1.12e-02 0.01612 0.952
+  g2  0.8 -6.50e-03 0.05983 0.955
+  b0  0.1 -6.36e-03 0.00327 0.956
+  b1  0.3 -1.19e-04 0.00173 0.951
+  b2 -0.3 -2.28e-06 0.00639 0.965
+
+== Design D, n=500: accepted 1000/1000 | zeros 54.5% | Bell-parent zeros 22.0% | overdispersed positives 63.6%
+ par true      bias      mse   cov
+  g0 -0.6 -0.004443 0.017957 0.953
+  g1 -0.5 -0.007453 0.010929 0.944
+  g2  0.8  0.010934 0.034006 0.960
+  b0  0.1 -0.002871 0.001915 0.950
+  b1  0.3 -0.000590 0.000917 0.951
+  b2 -0.3 -0.000916 0.004080 0.948
+
+== Design D, n=1000: accepted 1000/1000 | zeros 54.6% | Bell-parent zeros 22.0% | overdispersed positives 63.5%
+ par true      bias      mse   cov
+  g0 -0.6 -0.004838 0.009591 0.950
+  g1 -0.5 -0.001395 0.005414 0.941
+  g2  0.8  0.004762 0.017627 0.954
+  b0  0.1 -0.001118 0.000934 0.941
+  b1  0.3 -0.001493 0.000444 0.947
+  b2 -0.3 -0.000696 0.001954 0.947
