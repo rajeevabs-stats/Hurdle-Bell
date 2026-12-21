@@ -23,7 +23,7 @@ sims <- list(
     y <- ifelse(runif(N) < w, 0, rnbinom(N, size = ZINB$theta, mu = mu)); Ds <- D; Ds$visits <- y
     sort(ZINBres(y, zeroinfl(F2, Ds, dist = "negbin"), runif(N))) })
 Env <- lapply(names(sims), function(nm) { t0 <- Sys.time()
-  S <- do.call(cbind, mclapply(1:B, sims[[nm]], mc.cores = 2))
+  S <- do.call(cbind, mclapply(1:B, sims[[nm]], mc.cores = NC))
   cat(nm, "done in", round(as.numeric(Sys.time() - t0, units = "mins"), 1), "min\n")
   t(apply(S, 1, quantile, c(0.025, 0.5, 0.975))) })
 names(Env) <- names(sims)

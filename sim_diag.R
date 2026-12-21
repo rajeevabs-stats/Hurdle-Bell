@@ -14,7 +14,7 @@ One <- function(seed, gen) {
   c(deflShare = defl, dAIC = 2 * (h$logLik - z$logLik),    # AIC(ZIB) - AIC(HB); both have 6 parameters
     zeros = mean(Y == 0), parent = mean(exp(-expm1(exp(h$eta)))))
 }
-Res <- lapply(seq_along(Sc), function(k) do.call(rbind, mclapply(1:R, function(r) One(9e6 + 1e4 * k + r, Sc[[k]]), mc.cores = 2)))
+Res <- lapply(seq_along(Sc), function(k) do.call(rbind, mclapply(1:R, function(r) One(9e6 + 1e4 * k + r, Sc[[k]]), mc.cores = NC)))
 names(Res) <- names(Sc)
 for (k in names(Res)) { M <- Res[[k]][complete.cases(Res[[k]]), ]
   cat(sprintf("%-26s fits %3d | zeros %.1f%% vs Bell-parent %.1f%% | mean deflation share %.2f | AIC picks HB %.1f%% | median AIC(ZIB)-AIC(HB) %.1f\n",

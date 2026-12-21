@@ -39,7 +39,7 @@ OneRep <- function(seed, D, n) {
 Results <- list()
 for (dn in names(Designs)) for (n in Ns) {
   D <- Designs[[dn]]; True <- c(D$g, D$b)
-  Out <- mclapply(1:R, function(r) OneRep(1e6 * match(dn, names(Designs)) + 1e4 * n / 100 + r, D, n), mc.cores = 2)
+  Out <- mclapply(1:R, function(r) OneRep(1e6 * match(dn, names(Designs)) + 1e4 * n / 100 + r, D, n), mc.cores = NC)
   Ok <- sapply(Out, `[[`, "ok")
   Fails <- rowSums(sapply(Out, `[[`, "Fail"))
   E <- t(sapply(Out[Ok], `[[`, "est")); S <- t(sapply(Out[Ok], `[[`, "se"))

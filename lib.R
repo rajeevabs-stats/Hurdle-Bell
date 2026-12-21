@@ -1,3 +1,7 @@
+# Number of cores for parallel::mclapply. Windows does not support mc.cores > 1,
+# so the scripts run serially there; results are identical because every replicate sets its own seed.
+NC <- if (.Platform$OS.type == "windows") 1L else 2L
+
 # Hurdle Bell / Bell / ZIB fitting library (log-likelihoods with all constants)
 
 LogBellNumbers <- function(MaxY) {
@@ -123,11 +127,20 @@ FitZIB <- function(Y, X, Z = X) {
     L0 <- log(W + (1 - W) * exp(-expm1(exp(Eta))))
     -sum(ifelse(Y == 0, L0, log1p(-W) + dbell_log(Y, Eta)))
   }
+  # analytic gradient of NegLL (beta for log theta, gamma for the logit of W)
+  Grad <- function(Par) {
+    B <- Par[1:P]; G <- Par[P + 1:Q]
+    Eta <- drop(Z %*% B); Th <- exp(Eta); W <- plogis(drop(X %*% G))
+    P0 <- exp(-expm1(Th)); Den <- W + (1 - W) * P0; Zero <- Y == 0
+    dEta <- ifelse(Zero, -(1 - W) * P0 * exp(Th) * Th / Den, Y - Th * exp(Th))
+    dG <- ifelse(Zero, (1 - P0) * W * (1 - W) / Den, -W)
+    -c(crossprod(Z, dEta), crossprod(X, dG))
+  }
   Bf <- FitBell(Y, Z)
   Best <- NULL
   for (G0 in c(-3, -1.5, 0)) {
-    F <- optim(c(Bf$coef, G0, rep(0, Q - 1)), NegLL, method = "BFGS",
-               control = list(maxit = 3000, reltol = 1e-14, ndeps = rep(1e-6, P + Q)))
+    F <- optim(c(Bf$coef, G0, rep(0, Q - 1)), NegLL, Grad, method = "BFGS",
+               control = list(maxit = 3000, reltol = 1e-14))
     if (is.null(Best) || F$value < Best$value) Best <- F
   }
   B <- Best$par[1:P]; G <- Best$par[P + 1:Q]

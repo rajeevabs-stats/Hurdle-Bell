@@ -38,7 +38,7 @@ OneRep <- function(seed, Truth) {
 All <- list()
 for (Tr in Run) {
   t0 <- Sys.time()
-  Out <- do.call(rbind, mclapply(1:R, function(r) OneRep(7e6 + 1e4 * match(Tr, names(Truths)) + r, Tr), mc.cores = 2))
+  Out <- do.call(rbind, mclapply(1:R, function(r) OneRep(7e6 + 1e4 * match(Tr, names(Truths)) + r, Tr), mc.cores = NC))
   LL <- Out[, Models]; Ok <- complete.cases(LL)
   AIC <- sweep(-2 * LL[Ok, ], 2, 2 * K, "+"); BIC <- sweep(-2 * LL[Ok, ], 2, log(n) * K, "+")
   Sel <- rbind(AIC = table(factor(Models[apply(AIC, 1, which.min)], Models)),

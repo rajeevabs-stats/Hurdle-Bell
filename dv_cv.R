@@ -20,7 +20,7 @@ Score <- function(Tr, Te) {
 set.seed(20261217); Reps <- 10
 Folds <- lapply(1:Reps, function(r) sample(rep(1:10, length.out = N)))
 Jobs <- expand.grid(r = 1:Reps, k = 1:10)
-Out <- mclapply(seq_len(nrow(Jobs)), function(j) { f <- Folds[[Jobs$r[j]]]; Score(f != Jobs$k[j], f == Jobs$k[j]) }, mc.cores = 2)
+Out <- mclapply(seq_len(nrow(Jobs)), function(j) { f <- Folds[[Jobs$r[j]]]; Score(f != Jobs$k[j], f == Jobs$k[j]) }, mc.cores = NC)
 Res <- t(sapply(1:Reps, function(r) Reduce(`+`, Out[Jobs$r == r])))
 Order <- c("Poisson", "Bell", "NB2", "ZIP", "ZIB", "ZINB", "HP", "HB", "HNB"); Res <- Res[, Order]
 S <- data.frame(Model = Order, MeanLogScore = colMeans(Res), SD = apply(Res, 2, sd),
